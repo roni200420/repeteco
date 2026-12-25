@@ -44,7 +44,7 @@ Um GitHub App sem nenhuma permissão resolve os três. Para usar um no seu compu
 assets/         fontes em TTF, para a prévia do link que o servidor desenha
 docs/           a imagem deste README
 public/         fontes do site, a amostra da página inicial e as licenças de terceiros
-scripts/        cria o GitHub App e guarda as credenciais na Vercel
+scripts/        cria o GitHub App, guarda as credenciais na Vercel e publica o site
 src/
   dominio/      regras puras, sem navegador: resumo do ano, roteiro, estilos, conversão dos dados
   filme/        o filme em WebGL2: uma função que desenha qualquer instante
@@ -56,7 +56,7 @@ src/
   github/       leitura do que é público no GitHub, no navegador ou no servidor
   servidor/     GitHub App, entrada, cache e a prévia do link
   telas/        a página de entrada e o tocador, em React
-  app/          rotas do Next.js; as páginas fixas ficam em r/, porque o primeiro nome do endereço é sempre um usuário
+  app/          rotas do Next.js; a página fixa fica em r/, porque /nome é o filme de um usuário
 ```
 
 Decisões que valem citar, cada uma com o arquivo onde ela está:
@@ -64,7 +64,7 @@ Decisões que valem citar, cada uma com o arquivo onde ela está:
 - **[O filme é uma função do tempo.](src/filme/Filme.ts)** `desenhar(segundos)` devolve sempre o mesmo quadro. O tocador, o vídeo e as imagens usam a mesma função, então o que a pessoa vê é o que ela baixa.
 - **[O relógio é o do som.](src/filme/Tocador.ts)** Com música, cada quadro é escolhido pela posição do áudio, e a imagem cai em cima da batida mesmo quando o aparelho engasga.
 - **[A resolução se adapta.](src/filme/calibrar.ts)** O filme mede o aparelho antes de começar e reduz a tela se precisar. O vídeo sai sempre em Full HD.
-- **[GitHub App sem permissões no lugar de um token pessoal.](src/servidor/entrada.ts)** Se a credencial vazar, ela só lê o que já é público. A entrada serve para descobrir o usuário, e o acesso é devolvido na hora.
+- **[GitHub App sem permissões no lugar de um token pessoal.](src/servidor/app.ts)** Se a credencial vazar, ela só lê o que já é público. A [entrada](src/servidor/entrada.ts) serve para descobrir o usuário, e o acesso é devolvido na hora.
 - **[O total é o do perfil.](src/dominio/publico.ts)** A API do GitHub deixa de fora algumas contribuições, até 5% do ano nos perfis testados. O servidor acerta cada dia pelo calendário público, que é o que a pessoa vê, e usa a API para o que ele ainda não contou.
 - **[Página estática, dados no navegador.](src/app/%5Blogin%5D/page.tsx)** O HTML vem pronto da CDN e já pede os números, antes de o resto do código chegar. A resposta fica até meia hora em cache.
 
@@ -85,7 +85,7 @@ O script abre o GitHub para você criar um GitHub App **sem nenhuma permissão**
 | `GITHUB_APP_CLIENT_ID` | identificador do app |
 | `GITHUB_APP_CLIENT_SECRET` | segredo usado na entrada com o GitHub |
 | `GITHUB_APP_PRIVATE_KEY_B64` | chave que assina os pedidos do servidor, em base64 |
-| `GITHUB_APP_INSTALLATION_ID` | instalação usada para ler os dados públicos |
+| `GITHUB_APP_INSTALLATION_ID` | instalação usada para ler os dados públicos: o número no fim do endereço da página dela |
 
 Para trocar de domínio depois, ponha o novo no lugar do antigo no projeto da Vercel, cadastre `https://<domínio>/api/entrar/volta` no GitHub App, mude `ENDERECO` e publique de novo com `vercel --prod`.
 
@@ -93,4 +93,4 @@ Para trocar de domínio depois, ponha o novo no lugar do antigo no projeto da Ve
 
 O código é MIT. As imagens e o vídeo com a foto de Ronier Ferreira (`docs/`, `public/vitrine/` e `src/app/opengraph-image.jpg`) ficam de fora: quem copiar o projeto deve trocá-los pelos seus. As partes de terceiros estão em [public/licencas/avisos.txt](public/licencas/avisos.txt).
 
-Projeto independente, sem vínculo com o GitHub.
+Feito por [Ronier Ferreira](https://github.com/roni200420). Projeto independente, sem vínculo com o GitHub.
