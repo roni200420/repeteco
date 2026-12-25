@@ -63,7 +63,7 @@ export default function Inicio() {
 
         <div className={estilos.dupla}>
           <section>
-            <h2>Repositório privado também conta</h2>
+            <h2>Código fechado também conta</h2>
             <p>
               O GitHub soma as contribuições privadas quando você permite: no seu perfil, abra Contribution settings e
               marque Private contributions. Dos repositórios privados, o Repeteco recebe só a quantidade de contribuições,

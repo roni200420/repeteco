@@ -56,7 +56,7 @@ export default function Privacidade() {
 
         <h2>Não quero aparecer</h2>
         <p>
-          O filme só mostra dados públicos, e as páginas dos filmes pedem para não entrar em buscas. Mesmo assim, se quiser que o seu
+          O filme só mostra dados públicos, e as páginas dos filmes são marcadas para não aparecer em buscas. Mesmo assim, se quiser que o seu
           usuário deixe de funcionar aqui, fale com <a href={AUTOR.perfil}>{AUTOR.nome}</a> pelo contato que está no perfil.
         </p>
       </main>
