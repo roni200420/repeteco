@@ -1,0 +1,37 @@
+{
+  "name": "repeteco",
+  "version": "1.0.0",
+  "private": true,
+  "description": "O seu ano no GitHub em um filme de até 45 segundos, com a sua foto na capa, as cores dela em cada cena e uma música feita com os seus dias de código.",
+  "license": "MIT",
+  "homepage": "https://repeteco2026.vercel.app",
+  "repository": "github:roni200420/repeteco",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint --cache",
+    "test": "vitest run",
+    "tipos": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@mediabunny/aac-encoder": "1.66.8",
+    "mediabunny": "1.66.8",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

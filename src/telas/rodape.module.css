@@ -1,0 +1,16 @@
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  padding: 2rem clamp(20px, 5.5vw, 88px) calc(2rem + env(safe-area-inset-bottom));
+  color: var(--suave);
+  font-size: 0.9375rem;
+}
+
+.rodape a + a {
+  margin-left: 1.5rem;
+}
+
+.rodape p:nth-child(2) {
+  margin-right: auto;
+}

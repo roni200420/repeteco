@@ -1,0 +1,74 @@
+Repeteco: licenças de terceiros
+===============================
+
+O código do Repeteco é de Ronier Ferreira, sob a licença MIT. As partes abaixo
+são de outras pessoas e continuam com as licenças delas.
+
+
+1. Bibliotecas que rodam no seu navegador
+-----------------------------------------
+
+Next.js, Copyright (c) 2025 Vercel, Inc. Licença MIT.
+React, Copyright (c) Meta Platforms, Inc. and affiliates. Licença MIT.
+
+Mediabunny 1.66.8, de Vanilagy e colaboradores. Monta o arquivo MP4.
+Mozilla Public License 2.0, com o texto em /licencas/mpl-2.0.txt.
+Usada sem modificação. Código-fonte: https://github.com/Vanilagy/mediabunny
+
+@mediabunny/aac-encoder 1.66.8, do mesmo projeto. Só é baixada quando o
+navegador não sabe gravar áudio AAC. Mozilla Public License 2.0.
+Ela contém o codificador AAC do FFmpeg compilado para WebAssembly, que é
+coberto pela GNU Lesser General Public License 2.1 ou posterior, com o texto em
+/licencas/lgpl-2.1.txt. O FFmpeg é marca de Fabrice Bellard.
+Usada sem modificação. Código-fonte e instruções para compilar de novo:
+https://github.com/Vanilagy/mediabunny/tree/main/packages/aac-encoder
+https://github.com/FFmpeg/FFmpeg
+
+
+2. Código adaptado dentro do Repeteco
+-------------------------------------
+
+Todos sob a licença MIT, cujo texto está no fim deste arquivo.
+
+FidelityFX Super Resolution 1.0 (src/filme/motor/foto.ts)
+Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
+
+Ruído com derivadas (src/filme/motor/luz.ts)
+Copyright (c) 2017 Inigo Quilez
+
+OKLab (src/filme/motor/cor.ts)
+Copyright (c) 2020 Björn Ottosson
+
+Cores das linguagens, do github-linguist (src/dominio/linguagens.ts)
+Copyright (c) 2017 GitHub, Inc.
+
+
+3. Fontes
+---------
+
+Special Gothic, Special Gothic Condensed One e Special Gothic Expanded One
+Copyright 2023 The Special Gothic Project Authors
+https://github.com/AlistairMcCready/Special-Gothic
+SIL Open Font License 1.1, com o texto em /fontes/OFL.txt.
+
+
+Licença MIT
+-----------
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

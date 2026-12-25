@@ -1,0 +1,696 @@
+/*
+ * No celular o filme toma a tela e os controles ficam sobre as faixas livres dele, em cima e embaixo.
+ * No computador ele fica no meio de uma sala, com as faixas de um lado e as opções de salvar do outro.
+ */
+.sala {
+  --progresso: 0;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  height: 100svh;
+  overflow: clip;
+  background: linear-gradient(180deg, var(--sala), var(--fundo));
+  color: var(--branco);
+  /* O CSS recalcula aqui as cores que dependem das cinco da pessoa. */
+  --vidro: color-mix(in srgb, var(--branco) 12%, transparent);
+  --vidro-vivo: color-mix(in srgb, var(--branco) 20%, transparent);
+  --contorno: color-mix(in srgb, var(--branco) 46%, transparent);
+  --suave: color-mix(in srgb, var(--branco) 82%, var(--sala));
+}
+
+/* No celular, puxar a tela para baixo recarregaria a página e levaria junto o vídeo que está sendo gravado. */
+html:has(.sala) {
+  overscroll-behavior-y: none;
+}
+
+.topo {
+  position: absolute;
+  z-index: 3;
+  inset: calc(28px + env(safe-area-inset-top)) auto auto 20px;
+  transition: opacity 0.4s, visibility 0.4s;
+}
+
+.topo a {
+  display: block;
+  text-decoration: none;
+}
+
+.disco {
+  display: none;
+}
+
+.palco {
+  /* Em telas um pouco mais baixas que 9:16 o filme ocupa a largura toda e perde até 4% em cima e embaixo, onde não há nada. */
+  --largura: min(100vw, 60.75svh);
+  --corte: max(0px, (var(--largura) * 16 / 9 - 100svh) / 2);
+  position: relative;
+  isolation: isolate;
+  width: var(--largura);
+  margin-top: calc(-1 * var(--corte));
+}
+
+.moldura {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  background: linear-gradient(180deg, var(--penumbra), var(--sala) 60%, var(--fundo));
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.moldura > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: acender 0.5s ease-out;
+}
+
+@keyframes acender {
+  from { opacity: 0; }
+}
+
+.espera {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  padding-inline: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.metronomo {
+  height: 92px;
+  margin-bottom: 34px;
+}
+
+/* Uma batida a 112,5 bpm dura 0,5333 s. */
+.metronomo rect {
+  animation: batida 1.0667s steps(1) infinite;
+}
+
+.metronomo rect + rect {
+  animation-delay: -0.5333s;
+}
+
+@keyframes batida {
+  50% { opacity: 0.3; }
+}
+
+.espera p {
+  font: 400 1.25rem/1.2 var(--larga);
+  letter-spacing: -0.015em;
+}
+
+.espera .login {
+  margin-top: 0.5rem;
+  color: var(--suave);
+  font: 500 1.0625rem/1.4 var(--texto);
+  letter-spacing: 0;
+}
+
+.medidor {
+  width: 180px;
+  height: 5px;
+  margin-top: 26px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--vidro-vivo);
+}
+
+.medidor i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--branco);
+  transform-origin: 0 50%;
+  transition: scale 0.35s ease-out;
+}
+
+.trechos {
+  position: absolute;
+  inset: calc(10px + var(--corte) + env(safe-area-inset-top)) 10px auto;
+  display: flex;
+  gap: 4px;
+}
+
+.trechos i {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  /* Um tom no meio do caminho aparece tanto nas cenas escuras quanto nas claras. */
+  background: color-mix(in srgb, color-mix(in srgb, var(--fundo) 55%, var(--branco)) 62%, transparent);
+  box-shadow: 0 0 3px color-mix(in srgb, var(--fundo) 50%, transparent);
+}
+
+.trechos i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: var(--branco);
+  scale: 0 1;
+  transform-origin: 0 50%;
+}
+
+.trechos i[data-situacao='passou']::after {
+  scale: 1 1;
+}
+
+.trechos i[data-situacao='atual']::after {
+  scale: var(--progresso) 1;
+}
+
+.estreia {
+  position: absolute;
+  inset: auto 20px calc(14px + var(--corte) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  height: clamp(50px, 8.6svh, 60px);
+  border-radius: var(--canto);
+  background: var(--branco);
+  color: var(--fundo);
+  font: 400 1.1875rem/1 var(--larga);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Com o celular deitado, o botão alto cobria o nome na capa. */
+@media (max-width: 1023px) and (max-height: 480px) {
+  .estreia {
+    inset: auto 10px calc(6px + var(--corte) + env(safe-area-inset-bottom));
+    height: 38px;
+    font-size: 1rem;
+  }
+}
+
+/* A capa inteira é o botão: quem toca na foto também quer ver o filme. */
+.estreia::before {
+  content: '';
+  position: absolute;
+  inset: -100svh -22px;
+}
+
+.barra {
+  position: fixed;
+  z-index: 2;
+  inset: auto 14px calc(14px + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.redondo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: var(--canto);
+  background: color-mix(in srgb, var(--fundo) 56%, transparent);
+}
+
+.redondo:hover {
+  background: color-mix(in srgb, var(--fundo) 80%, transparent);
+}
+
+.redondo:disabled,
+.tocar:disabled,
+.principal:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.salvar {
+  flex: 1;
+  min-width: 0;
+  min-height: 50px;
+  padding: 6px 12px;
+  border-radius: var(--canto);
+  background: var(--branco);
+  /* Nas cenas claras o fundo tem a cor do botão. */
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--fundo) 12%, transparent),
+    0 4px 18px color-mix(in srgb, var(--fundo) 26%, transparent);
+  color: var(--fundo);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Com o celular deitado, a barra cobriria a última linha das cenas. Ela vai para o lado do filme. */
+@media (max-width: 1023px) and (max-height: 480px) and (min-aspect-ratio: 7 / 4) {
+  .barra {
+    inset: auto calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) auto;
+    flex-wrap: wrap;
+    width: calc(50vw - 30.375svh - 28px - env(safe-area-inset-right));
+    margin: 0;
+  }
+
+  .salvar {
+    flex-basis: 100%;
+  }
+}
+
+.painel {
+  position: fixed;
+  z-index: 4;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  max-height: 88svh;
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border-radius: 24px 24px 0 0;
+  background: var(--sala);
+  visibility: hidden;
+  translate: 0 100%;
+  transition: translate 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.32s;
+}
+
+.painel[data-aberto] {
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+.painel p {
+  color: var(--suave);
+  font-size: 0.9375rem;
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.titulo h2 {
+  min-width: 0;
+  font-size: 1.375rem;
+  overflow-wrap: anywhere;
+}
+
+.painel a {
+  color: var(--branco);
+  font-weight: 600;
+}
+
+.painel .aviso {
+  color: var(--branco);
+}
+
+.painel .aviso:empty {
+  display: none;
+}
+
+.cena {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  color: var(--suave);
+  font-size: 0.9375rem;
+}
+
+.cena select {
+  flex: 1 0 auto;
+  max-width: min(100%, 11.5rem);
+  min-height: 44px;
+  padding: 0 2rem 0 0.9rem;
+  border: 0;
+  border-radius: var(--canto);
+  /* A seta é o canto de dois quadrados: assim ela tem a cor da letra. */
+  background:
+    linear-gradient(45deg, transparent 50%, currentColor 50%) calc(100% - 20px) 50% / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 50%, currentColor 50%) calc(100% - 14px) 50% / 6px 6px no-repeat,
+    var(--vidro);
+  color: var(--branco);
+  font: 600 1rem/1.2 var(--texto);
+  appearance: none;
+  cursor: pointer;
+}
+
+.cena select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.cena option {
+  background: var(--sala);
+  color: var(--branco);
+}
+
+.imagens,
+.copias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.75rem), 1fr));
+  gap: 10px;
+}
+
+.copias button {
+  padding-inline: 0.5rem;
+}
+
+.imagens button {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 76px;
+  padding: 8px 10px;
+  border-radius: var(--canto);
+  background: var(--vidro);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.imagens button:hover {
+  background: var(--vidro-vivo);
+}
+
+.imagens button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* O formato da folha, em miniatura. */
+.imagens i {
+  justify-self: center;
+  height: 46px;
+  aspect-ratio: 9 / 16;
+  border-radius: 5px;
+  background: linear-gradient(160deg, var(--fogo), var(--penumbra) 70%);
+}
+
+.imagens i[data-formato='feed'] {
+  height: 42px;
+  aspect-ratio: 4 / 5;
+}
+
+.imagens strong {
+  display: block;
+  font-size: 1.0625rem;
+}
+
+.gravacao {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px 14px;
+  border-radius: var(--canto);
+  background: var(--vidro);
+}
+
+.gravacao p:first-child {
+  color: var(--branco);
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.gravacao .medidor {
+  width: 100%;
+  margin: 0;
+}
+
+.gravacao button {
+  justify-self: start;
+  padding: 4px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.principal,
+.secundario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 54px;
+  padding: 0 1.4rem;
+  border-radius: var(--canto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.principal {
+  background: var(--branco);
+  color: var(--fundo);
+  font: 400 1.0625rem/1 var(--larga);
+}
+
+.secundario {
+  background: var(--vidro);
+}
+
+.secundario:hover {
+  background: var(--vidro-vivo);
+}
+
+.falha {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.25rem;
+  min-height: 100svh;
+  padding: 88px clamp(20px, 5.5vw, 88px) 40px;
+  background: linear-gradient(180deg, var(--sala), var(--fundo));
+}
+
+.falha > a:first-child {
+  position: absolute;
+  inset: 28px auto auto clamp(20px, 5.5vw, 88px);
+  text-decoration: none;
+}
+
+.falha h1 {
+  max-width: 16ch;
+  font-size: min(clamp(2.25rem, 1.5rem + 3.6vw, 4.25rem), 10.8vw);
+  overflow-wrap: anywhere;
+}
+
+/* O usuário só quebra no hífen quando não cabe em uma linha. */
+.usuario {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.falha p {
+  max-width: 36rem;
+  font-size: 1.1875rem;
+}
+
+.falha div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 1023px) {
+  /* O filme já traz a marca dele, no mesmo canto. */
+  .sala[data-pronta] .topo {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  /* Aqui o filme ocupa a largura toda e não sobra parede para acender. */
+  .palco > canvas {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sala {
+    --margem: clamp(28px, 4.5vw, 80px);
+    --vao: clamp(36px, 5.5vw, 104px);
+    --lateral: 360px;
+    --filme: min(51.75svh, 36vw, 570px);
+    grid-template-columns: minmax(220px, 1fr) auto minmax(220px, 1fr);
+    align-items: center;
+    column-gap: var(--vao);
+    /* Quando as colunas não cabem na janela, a página rola. */
+    height: auto;
+    min-height: max(560px, 100svh);
+    padding-inline: var(--margem);
+  }
+
+  /* Em cima da coluna das faixas, que encosta no filme e não na borda da janela. */
+  .topo {
+    inset: 32px auto auto max(var(--margem), 50vw - var(--filme) / 2 - var(--vao) - var(--lateral));
+  }
+
+  .disco {
+    position: relative;
+    z-index: 1;
+    display: block;
+    grid-area: 1 / 1;
+    justify-self: end;
+    width: min(100%, var(--lateral));
+    /* A marca fica em cima desta coluna, e cresce com a letra. */
+    padding-top: max(40px, 4.3rem - 8px);
+    container-type: inline-size;
+  }
+
+  /* A letra segue a coluna, e não a janela: um sobrenome comprido não quebra no meio. */
+  .nome {
+    font: 400 clamp(1.25rem, 12cqi, 2.75rem)/1 var(--larga);
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  .nome + p {
+    margin-top: 0.6rem;
+    font-size: 1.125rem;
+  }
+
+  .palco {
+    --largura: var(--filme);
+    grid-area: 1 / 2;
+  }
+
+  .moldura {
+    border-radius: 26px;
+    cursor: pointer;
+  }
+
+  .trechos,
+  .barra,
+  .titulo .redondo {
+    display: none;
+  }
+
+  .estreia {
+    inset: auto 22px 3.2%;
+  }
+
+  .painel {
+    position: relative;
+    z-index: 1;
+    inset: auto;
+    grid-area: 1 / 3;
+    justify-self: start;
+    width: min(100%, 320px);
+    max-height: none;
+    padding: 0;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    visibility: visible;
+    translate: none;
+    transition: none;
+  }
+
+  .titulo {
+    margin-bottom: 8px;
+  }
+}
+
+.lista {
+  margin-top: 1.75rem;
+}
+
+.lista button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  width: 100%;
+  padding: 0.5rem 0;
+  color: var(--suave);
+  font-weight: 500;
+  text-align: left;
+}
+
+.lista button:hover {
+  color: var(--branco);
+}
+
+.lista button::before,
+.lista button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--branco) 22%, transparent);
+}
+
+.lista button[aria-current] {
+  color: var(--branco);
+  font-weight: 700;
+}
+
+.sala[data-gravando] .lista {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.lista button[aria-current]::after {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--fogo);
+  scale: var(--progresso) 1;
+  transform-origin: 0 50%;
+}
+
+.lista span:last-child {
+  font-variant-numeric: tabular-nums;
+}
+
+.transporte {
+  display: flex;
+  gap: 10px;
+  margin-top: 1.75rem;
+}
+
+/* Antes da estreia quem convida a tocar é o botão em cima do filme. */
+.transporte[data-escondido] {
+  visibility: hidden;
+}
+
+.tocar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 150px;
+  height: 50px;
+  border-radius: var(--canto);
+  background: var(--branco);
+  color: var(--fundo);
+  font: 400 1.0625rem/1 var(--larga);
+}
+
+@media (min-width: 1024px) and (max-height: 800px) {
+  .nome {
+    font-size: clamp(1.25rem, min(12cqi, 4.4svh), 2.75rem);
+  }
+
+  .lista {
+    margin-top: 1rem;
+  }
+
+  .lista button {
+    padding: 0.28rem 0;
+  }
+
+  .transporte {
+    margin-top: 1rem;
+  }
+}

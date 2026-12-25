@@ -1,0 +1,19 @@
+# dependências
+/node_modules
+
+# builds e caches
+/.next/
+/out/
+/coverage
+.eslintcache
+*.tsbuildinfo
+next-env.d.ts
+
+# segredos e ligação com a Vercel
+.env*
+.vercel
+*.pem
+
+# sistema e registros
+.DS_Store
+*.log

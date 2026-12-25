@@ -1,0 +1,11 @@
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font: 400 1.375rem/1 var(--larga);
+  letter-spacing: -0.015em;
+}
+
+.sinal {
+  height: 1.1em;
+}

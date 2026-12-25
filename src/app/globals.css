@@ -1,0 +1,153 @@
+@font-face {
+  font-family: 'Special Gothic Expanded One';
+  src: url('/fontes/special-gothic-expanded-one.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Special Gothic Condensed One';
+  src: url('/fontes/special-gothic-condensed-one.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Special Gothic';
+  src: url('/fontes/special-gothic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+/* A reserva ocupa o mesmo espaço da letra da marca: a página não pula quando a de verdade chega. */
+@font-face {
+  font-family: 'Reserva Larga';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 123%;
+  ascent-override: 78%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+/* As cores são as do filme em cartaz. Na página de cada pessoa, elas vêm da foto dela. */
+:root {
+  --fundo: rgb(0 11 48);
+  --sala: rgb(8 40 103);
+  --penumbra: rgb(11 72 190);
+  --branco: rgb(245 247 234);
+  --fogo: rgb(204 217 18);
+
+  --larga: 'Special Gothic Expanded One', 'Reserva Larga', 'Arial Black', sans-serif;
+  --texto: 'Special Gothic', system-ui, sans-serif;
+
+  --vidro: color-mix(in srgb, var(--branco) 12%, transparent);
+  --vidro-vivo: color-mix(in srgb, var(--branco) 20%, transparent);
+  --contorno: color-mix(in srgb, var(--branco) 46%, transparent);
+  --suave: color-mix(in srgb, var(--branco) 82%, var(--sala));
+  --canto: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  background: var(--fundo);
+  color: var(--branco);
+  color-scheme: dark;
+  font: 400 1.0625rem/1.5 var(--texto);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100svh;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--larga);
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+video,
+canvas,
+svg {
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fogo);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--fogo);
+  color: var(--fundo);
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

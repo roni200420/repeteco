@@ -1,0 +1,23 @@
+.texto {
+  max-width: 46rem;
+  padding: 32px clamp(20px, 5.5vw, 88px) 48px;
+  box-sizing: content-box;
+}
+
+.texto > a:first-child {
+  text-decoration: none;
+}
+
+.texto h1 {
+  margin-top: 72px;
+  font-size: clamp(2.5rem, 2rem + 3vw, 4rem);
+}
+
+.texto h2 {
+  margin-top: 2.5rem;
+  font-size: 1.3125rem;
+}
+
+.texto p {
+  margin-top: 0.7rem;
+}

@@ -1,0 +1,6 @@
+# A CLI da Vercel não lê o .gitignore.
+.env*
+*.pem
+*.tsbuildinfo
+.eslintcache
+next-env.d.ts

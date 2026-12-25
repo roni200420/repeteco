@@ -1,0 +1,16 @@
+/* Fica atrás do filme e sobra para todos os lados. */
+.parede {
+  position: absolute;
+  z-index: -1;
+  inset: 50% auto auto 50%;
+  width: 340%;
+  height: 190%;
+  translate: -50% -50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s ease-out;
+}
+
+.parede[data-acesa] {
+  opacity: 1;
+}
