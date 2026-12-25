@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { artistaDoAno } from './artista'
 import { dataDoIndice, diaDaSemana, porExtenso, semanaDoIndice, semanasNoAno } from './calendario'
 import { legendaDoPost } from './legenda'
+import { ENDERECO } from './marca'
 import { resumir } from './resumo'
 import { SEGUNDOS_POR_COMPASSO, duracaoEmSegundos, instanteParado, montarRoteiro, totalDeCompassos } from './roteiro'
 import { compararComSom, formatarFatia, formatarNumero, tempoDeSom } from './texto'
@@ -171,7 +172,7 @@ describe('legenda do post', () => {
   it('conta o ano na voz de quem publica e termina no endereço', () => {
     const [numeros, , convite] = legenda({ 10: 900, 11: 80, 12: 20, 60: 234 })
     expect(numeros).toBe('Meu 2026 no GitHub virou filme: 1.234 contribuições em 4 dias, 3 deles seguidos. Estilo do ano: Solo de bateria.')
-    expect(convite).toBe('A música saiu dos meus dias de código. Faça o seu: https://repetecogit.com')
+    expect(convite).toBe(`A música saiu dos meus dias de código. Faça o seu: https://${ENDERECO}`)
   })
 
   it('só fala de dias seguidos quando eles existem', () => {

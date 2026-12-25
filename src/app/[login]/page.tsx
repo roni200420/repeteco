@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { loginValido } from '@/dominio/login'
-import { EDICAO } from '@/dominio/marca'
+import { AUTOR, EDICAO } from '@/dominio/marca'
 import { Sala } from '@/telas/filme/Sala'
 
 /** A página é igual para todo mundo até o navegador buscar o ano, então cada endereço vira um arquivo pronto. */
@@ -10,7 +10,7 @@ export const ensureStatic = 'navigation'
 /** Endereços que robôs procuram em qualquer site. Nenhum é de gente. */
 const DE_ROBO = /^(?:wp-(?:admin|content|includes|json|login)|wordpress|phpmyadmin|cgi-bin)$/
 
-export const generateStaticParams = () => [{ login: 'roni200420' }]
+export const generateStaticParams = () => [{ login: AUTOR.login }]
 
 export async function generateMetadata({ params }: PageProps<'/[login]'>): Promise<Metadata> {
   const login = (await params).login.toLowerCase()

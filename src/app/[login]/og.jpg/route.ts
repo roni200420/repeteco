@@ -1,11 +1,12 @@
 import { cacheLife, cacheTag } from 'next/cache'
 import { loginValido } from '@/dominio/login'
+import { AUTOR } from '@/dominio/marca'
 import { lerAno } from '@/servidor/ano'
 import { desenharPrevia } from '@/servidor/previa'
 
 export const maxDuration = 20
 
-export const generateStaticParams = () => [{ login: 'roni200420' }]
+export const generateStaticParams = () => [{ login: AUTOR.login }]
 
 async function previa(login: string): Promise<string> {
   'use cache'

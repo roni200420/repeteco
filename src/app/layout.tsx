@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { EDICAO, MARCA } from '@/dominio/marca'
+import { AUTOR, EDICAO, MARCA } from '@/dominio/marca'
 import { SITE } from '@/servidor/site'
 import './globals.css'
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: { default: `${MARCA}: aperta o play no seu ${EDICAO}`, template: `%s | ${MARCA}` },
   description: DESCRICAO,
   applicationName: MARCA,
-  authors: [{ name: 'Ronier Ferreira', url: 'https://github.com/roni200420' }],
+  authors: [{ name: AUTOR.nome, url: AUTOR.perfil }],
   openGraph: { siteName: MARCA, locale: 'pt_BR', type: 'website', url: '/', title: `Aperta o play no seu ${EDICAO}`, description: DESCRICAO },
   twitter: { card: 'summary_large_image' },
 }

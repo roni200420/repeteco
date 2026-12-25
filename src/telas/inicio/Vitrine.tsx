@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { AUTOR, EDICAO, MARCA } from '@/dominio/marca'
 import { Icone } from '../Icones'
 import { Parede } from '../Parede'
 import estilos from './inicio.module.css'
@@ -45,7 +46,7 @@ export function Vitrine() {
       <div className={estilos.tela}>
         <video
           ref={video} src="/vitrine/filme.mp4" poster="/vitrine/capa.webp" width={540} height={960} muted loop playsInline preload="metadata"
-          aria-label="O filme de Ronier Ferreira em 2026: 4.137 contribuições, 56 dias seguidos e um recorde de 80 em um dia."
+          aria-label={`O filme de ${AUTOR.nome} em ${EDICAO}: 4.137 contribuições, 56 dias seguidos e um recorde de 80 em um dia.`}
           onPlay={() => setTocando(true)} onPause={() => setTocando(false)}
         />
         <div className={estilos.controles}>
@@ -59,7 +60,7 @@ export function Vitrine() {
         </div>
       </div>
       <figcaption>
-        O 2026 de <Link href="/roni200420" prefetch={false}>Ronier Ferreira</Link>, que fez o Repeteco.
+        O {EDICAO} de <Link href={`/${AUTOR.login}`} prefetch={false}>{AUTOR.nome}</Link>, que fez o {MARCA}.
       </figcaption>
     </figure>
   )

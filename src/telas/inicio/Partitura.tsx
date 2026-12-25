@@ -1,6 +1,7 @@
+import { AUTOR, EDICAO } from '@/dominio/marca'
 import estilos from './inicio.module.css'
 
-/** O 2026 de Ronier Ferreira, um dígito por dia a partir de 1º de janeiro: de 0 (nada) a 4 (muito). */
+/** O ano de quem fez o site, um dígito por dia a partir de 1º de janeiro: de 0 (nada) a 4 (muito). */
 const NIVEIS =
   '00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001'
   + '32110430123432411103424244413410444321243101300210111231112221211113132112001133312103222123112001233001022121'
@@ -30,7 +31,7 @@ export function Partitura() {
         </svg>
         <svg viewBox={`${METADE} 0 ${METADE} 70`} aria-hidden="true"><use href="#partitura" /></svg>
       </div>
-      <figcaption>O 2026 de Ronier Ferreira do jeito que a música lê: da esquerda para a direita, uma coluna por semana.</figcaption>
+      <figcaption>O {EDICAO} de {AUTOR.nome} do jeito que a música lê: da esquerda para a direita, uma coluna por semana.</figcaption>
     </figure>
   )
 }

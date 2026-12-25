@@ -9,7 +9,7 @@ import { parseArgs } from 'node:util'
 
 /**
  * Cria o GitHub App do site, guarda as credenciais na Vercel e publica. São dois cliques no navegador:
- *   node scripts/configurar-github.mjs --conta seu-login
+ *   node scripts/configurar-github.mjs --conta seu-login --site https://seu-site.vercel.app
  * As credenciais ficam só na memória: chegam do GitHub e seguem pela entrada padrão do comando da Vercel.
  */
 const PROJETO = path.resolve(import.meta.dirname, '..')
@@ -37,7 +37,7 @@ function lerOpcoes() {
     const { values } = parseArgs({
       options: {
         conta: { type: 'string', default: '' },
-        site: { type: 'string', default: 'https://repetecogit.com' },
+        site: { type: 'string', default: '' },
         trocar: { type: 'boolean' },
       },
     })
@@ -47,7 +47,7 @@ function lerOpcoes() {
   } catch {
     // Opção desconhecida, valor faltando ou endereço torto: a resposta é a mesma.
   }
-  throw new Error('Uso: node scripts/configurar-github.mjs [--conta login] [--site https://...] [--trocar]')
+  throw new Error('Uso: node scripts/configurar-github.mjs --site https://... [--conta login] [--trocar]')
 }
 
 /** Vem antes de tudo, para um problema na Vercel não deixar um app perdido no GitHub. */
@@ -92,7 +92,7 @@ async function irAoGitHub(site) {
   const pagina = formulario(cadastro(site, `${local}/volta`), estado)
 
   abrirNavegador(`${local}/${estado}`)
-  console.log('\n1 de 2. No navegador, confira o nome do app e aperte "Create GitHub App".')
+  console.log('\n1 de 2. No navegador, dê ao app um nome que ninguém usa e aperte "Create GitHub App".')
   console.log(`Se a página não abriu, ou se você precisou entrar no GitHub antes, abra:\n${local}/${estado}`)
   const volta = await receberVolta(servidor, pagina, estado)
   servidor.close()

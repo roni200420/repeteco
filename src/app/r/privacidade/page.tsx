@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AUTOR } from '@/dominio/marca'
 import { appConfigurado } from '@/servidor/app'
 import { Marca } from '@/telas/Marca'
 import { Rodape } from '@/telas/Rodape'
@@ -52,7 +53,7 @@ export default function Privacidade() {
         <h2>Não quero aparecer</h2>
         <p>
           O filme só mostra dados públicos e as páginas não entram em buscas. Mesmo assim, se quiser que o seu usuário deixe
-          de funcionar aqui, fale com <a href="https://github.com/roni200420">Ronier Ferreira</a> pelo contato que está no perfil.
+          de funcionar aqui, fale com <a href={AUTOR.perfil}>{AUTOR.nome}</a> pelo contato que está no perfil.
         </p>
       </main>
       <Rodape />
