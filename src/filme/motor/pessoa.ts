@@ -125,7 +125,7 @@ function picosDeMatiz(pontos: Ponto[]): number[] {
   return picos
 }
 
-/** Como a cor aparece de verdade na foto: pele continua pêssego e grama continua grama. */
+/** Como a cor aparece de verdade na foto: a claridade e a força médias dos pontos perto deste matiz. */
 function mediaPerto(pontos: Ponto[], matiz: number, alcance = 26) {
   let peso = 0, claridade = 0, croma = 0
   for (const p of pontos) {

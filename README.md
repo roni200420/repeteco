@@ -36,7 +36,7 @@ Funciona sem nenhuma chave, com o que o GitHub mostra a qualquer visitante. São
 - O filme é de um ano só, o de `EDICAO`, em `src/dominio/marca.ts` (hoje, 2026), e o calendário público só alcança as últimas 53 semanas. Na primeira semana de janeiro ele já não tem o ano inteiro, e os filmes param de abrir até `EDICAO` mudar para o ano novo.
 - Pull requests, revisões, repositórios e trabalho privado não vêm separados. Três dos onze estilos (Em turnê, Feat. garantido e Artista de estúdio) não aparecem.
 
-Um GitHub App sem nenhuma permissão resolve os três. Para usar um no seu computador, [crie o app](https://github.com/settings/apps/new) com `http://127.0.0.1:3000/api/entrar/volta` em Callback URL e o webhook desligado, instale-o na sua conta e ponha as [quatro variáveis](#como-publicar-uma-cópia) em um arquivo `.env.local`, que o git ignora. A chave em base64 sai do arquivo `.pem` que o GitHub entrega: `node -p "fs.readFileSync('chave.pem', 'base64')"`.
+Um GitHub App sem nenhuma permissão resolve os três, mas o filme continua sendo só do ano de `EDICAO`. Para usar um no seu computador, [crie o app](https://github.com/settings/apps/new) com `http://127.0.0.1:3000/api/entrar/volta` em Callback URL e o webhook desligado, instale-o na sua conta e ponha as [quatro variáveis](#como-publicar-uma-cópia) em um arquivo `.env.local`, que o git ignora. A chave em base64 sai do arquivo `.pem` que o GitHub entrega: `node -p "fs.readFileSync('chave.pem', 'base64')"`.
 
 ## Como está organizado
 
