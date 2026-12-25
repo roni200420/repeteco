@@ -30,7 +30,10 @@ const CHEGADA = BATIDA, VOLTA = BATIDA * 4
 const f = (x: number) => x.toFixed(5)
 const norma = Math.hypot(CHANFRO.largura, CHANFRO.altura)
 
-/** Raio contra o bloco de vidro. Quem usa diz como ler o molde, em campo(). */
+/**
+ * Raio contra o bloco de vidro. Quem usa diz como ler o molde, em campo().
+ * A entrada na caixa é adaptada de Inigo Quilez (MIT, ver public/licencas).
+ */
 const VIDRO = `
 uniform sampler2D molde;
 uniform mat3 vidroGiro;
@@ -611,7 +614,7 @@ function suavizar(fonte: Float32Array, lado: number, sigma: number): Float32Arra
   }, fonte)
 }
 
-/** A que distância do centro do pixel passa uma borda reta que cobre a parte `a` dele (Gustavson e Strand). */
+/** A que distância do centro do pixel passa uma borda reta que cobre a parte `a` dele (Gustavson e Strand, MIT, ver public/licencas). */
 function foraDoPixel(nx: number, ny: number, a: number): number {
   const [maior, menor] = nx > ny ? [nx, ny] : [ny, nx], canto = menor / maior / 2
   if (a < canto) return (maior + menor) / 2 - Math.sqrt(2 * maior * menor * a)
@@ -619,7 +622,10 @@ function foraDoPixel(nx: number, ny: number, a: number): number {
   return -(maior + menor) / 2 + Math.sqrt(2 * maior * menor * (1 - a))
 }
 
-/** Para cada ponto da grade, qual da lista está mais perto: uma linha e depois uma coluna de cada vez (Felzenszwalb e Huttenlocher). */
+/**
+ * Para cada ponto da grade, qual da lista está mais perto: uma linha e depois uma coluna de cada vez (Felzenszwalb e
+ * Huttenlocher). Adaptada do tiny-sdf (Mapbox, BSD, ver public/licencas).
+ */
 function maisProximos(pontos: number[], lado: number): Int32Array {
   const longe = new Float64Array(lado * lado).fill(1e12), quem = new Int32Array(lado * lado)
   for (const i of pontos) {

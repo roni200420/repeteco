@@ -104,7 +104,10 @@ vec3 valido(vec3 c) {
   return any(equal(expoente, uvec3(0x7f800000u))) ? vec3(0.) : c;
 }`
 
-/** Da luz para a tela: o brilho que transborda, a curva que segura o branco e um pouco de grão. */
+/**
+ * Da luz para a tela: o brilho que transborda, a curva que segura o branco e um pouco de grão.
+ * O grão é sorteado com o mesmo pcg3d de luz.ts (MIT, ver public/licencas).
+ */
 function criarRevelador(gpu: Gpu) {
   let halos: Alvo[] = []
   const reduzir = gpu.programa('revelar-reduzir', `

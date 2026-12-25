@@ -74,7 +74,7 @@ async function medir(canais: Onda[]) {
 
 /**
  * Os dois filtros da ITU-R BS.1770, que ouvem como uma pessoa: uma prateleira que levanta os agudos (cinco coeficientes)
- * e um corte nos graves (dois, porque os outros são 1, -2 e 1).
+ * e um corte nos graves (dois, porque os outros são 1, -2 e 1). Adaptados da libebur128 (MIT, ver public/licencas).
  */
 function ponderacaoK() {
   const k = Math.tan((Math.PI * 1681.974450955533) / TAXA), q = 0.7071752369554196

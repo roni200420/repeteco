@@ -6,6 +6,7 @@ import { giro } from './camera'
  * Cada pixel segue a luz de verdade: entra pelo chanfro, quica nas paredes internas e cai na foto.
  * As bordas acendem com pedaços esticados da imagem, como num porta-retrato de acrílico.
  * Uma unidade do mundo é um pixel do palco em z = 0. Precisa de LAMPADAS antes.
+ * A distância, a normal e a interseção da caixa são adaptadas de Inigo Quilez (MIT, ver public/licencas).
  */
 export const ACRILICO = `
 uniform sampler2D foto;

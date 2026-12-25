@@ -1,8 +1,10 @@
 Repeteco: licenças de terceiros
 ===============================
 
-O código do Repeteco é de Ronier Ferreira, sob a licença MIT. As partes abaixo
-são de outras pessoas e continuam com as licenças delas.
+O código do Repeteco é de Ronier Ferreira, sob a licença MIT. As imagens e o
+vídeo com a foto dele (docs/, public/vitrine/ e src/app/opengraph-image.jpg)
+ficam de fora, com todos os direitos reservados. As partes abaixo são de outras
+pessoas e continuam com as licenças delas.
 
 
 1. Bibliotecas que rodam no seu navegador
@@ -13,22 +15,24 @@ React, Copyright (c) Meta Platforms, Inc. and affiliates. Licença MIT.
 
 Mediabunny 1.66.8, de Vanilagy e colaboradores. Monta o arquivo MP4.
 Mozilla Public License 2.0, com o texto em /licencas/mpl-2.0.txt.
-Usada sem modificação. Código-fonte: https://github.com/Vanilagy/mediabunny
+Usada sem modificação. Código-fonte desta versão:
+https://github.com/Vanilagy/mediabunny/tree/v1.66.8
 
 @mediabunny/aac-encoder 1.66.8, do mesmo projeto. Só é baixada quando o
 navegador não sabe gravar áudio AAC. Mozilla Public License 2.0.
 Ela contém o codificador AAC do FFmpeg compilado para WebAssembly, que é
 coberto pela GNU Lesser General Public License 2.1 ou posterior, com o texto em
 /licencas/lgpl-2.1.txt. O FFmpeg é marca de Fabrice Bellard.
-Usada sem modificação. Código-fonte e instruções para compilar de novo:
-https://github.com/Vanilagy/mediabunny/tree/main/packages/aac-encoder
-https://github.com/FFmpeg/FFmpeg
+Usada sem modificação. Código-fonte desta versão e como compilar de novo:
+https://github.com/Vanilagy/mediabunny/tree/v1.66.8/packages/aac-encoder
+https://github.com/FFmpeg/FFmpeg/tree/60a2818f76dcd1fee3155b1791304af104a0fc1b
 
 
 2. Código adaptado dentro do Repeteco
 -------------------------------------
 
-Todos sob a licença MIT, cujo texto está no fim deste arquivo.
+Tudo sob a licença MIT, com o texto no fim deste arquivo, menos o tiny-sdf, que
+é BSD de 2 cláusulas e traz o texto junto.
 
 FidelityFX Super Resolution 1.0 (src/filme/motor/foto.ts)
 Copyright (c) 2021 Advanced Micro Devices, Inc. All rights reserved.
@@ -41,6 +45,43 @@ Copyright (c) 2020 Björn Ottosson
 
 Cores das linguagens, do github-linguist (src/dominio/linguagens.ts)
 Copyright (c) 2017 GitHub, Inc.
+
+Embaralhador pcg3d (src/filme/motor/luz.ts e src/filme/motor/palco.ts)
+Copyright 2020 Mark Jarzynski & Marc Olano
+
+Distância, normal e interseção de caixas (src/filme/motor/acrilico.ts e
+src/filme/cenas/)
+Copyright (c) Inigo Quilez
+
+Distância até uma borda suave (src/filme/cenas/artista.ts)
+Copyright (C) 2009-2012 Stefan Gustavson
+
+Filtros de volume da libebur128 (src/musica/masterizacao.ts)
+Copyright (c) 2011 Jan Kokemüller
+
+Varredura de distâncias do tiny-sdf (src/filme/cenas/artista.ts)
+Copyright (c) 2016-2024 Mapbox, Inc. Licença BSD de 2 cláusulas:
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
 3. Fontes

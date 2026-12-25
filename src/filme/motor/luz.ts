@@ -5,7 +5,7 @@ import type { Lampada, Pessoa } from './pessoa'
 
 /**
  * Ruído com derivadas exatas: x é o valor, yzw é a inclinação.
- * Adaptado de Inigo Quilez (MIT, ver public/licencas).
+ * Adaptado de Inigo Quilez, com o embaralhador pcg3d de Mark Jarzynski e Marc Olano (MIT, ver public/licencas).
  */
 export const RUIDO = `
 uint embaralhar(uvec3 v) {
