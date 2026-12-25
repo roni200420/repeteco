@@ -48,7 +48,7 @@ vec4 bloco(vec2 px, vec3 ambienteBaixo, vec3 ambienteAlto) {
   if (h > .004) return vec4(0.);
 
   vec3 p = ro + rd * t, N = normalDoBloco(p);
-  float espelho = .04 + .96 * pow(1. - max(0., -dot(rd, N)), 5.);
+  float espelho = .04 + .96 * pow(1. - clamp(-dot(rd, N), 0., 1.), 5.);
   vec3 d = refract(rd, N, 1. / 1.49), cor = vec3(0.);
   p -= N * .002;
   float resta = 1.;

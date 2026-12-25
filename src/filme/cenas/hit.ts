@@ -207,7 +207,7 @@ void main() {
   float predio = smoothstep(b.x, -b.x, fora.x) * smoothstep(b.y, -b.y, fora.y) * smoothstep(.005, .03, rd.z);
   vec4 A = luz(pRepouso, ceu(rd)) + luz(pFogo, .20 * aceso * exp(-length(max(fora, 0.)) / 1.5) * step(0., rd.z));
   if (predio > 0.) {
-    float reflexo = ceu(rd) * (.04 + .96 * pow(1. - rd.z, 5.));
+    float reflexo = ceu(rd) * (.04 + .96 * pow(max(1. - rd.z, 0.), 5.));
     vec4 muro = luz(pRepouso, MURO + reflexo) + luz(pFogo, .13 * textureLod(calendario, P / vec2(7., semanas), 0.).g);
     vec4 janelas = parada(P, rd, max(ponto.x, ponto.y) * .75, muro, reflexo);
     float corre = smoothstep(.10, .40, max(b.x, b.y));
@@ -291,7 +291,7 @@ float chao(vec3 P, vec3 rd) {
   float escura = smoothstep(.30, .10, dot(acesa(pFogo, .95), vec3(.2126, .7152, .0722)));
   float cheia = .74 + .8 * escura * smoothstep(60., 460., -P.z);
   float k = max(-P.z / r.z, 0.), espelho = P.z > grossura ? 1. : 1. - tapado(vec2(P.x + r.x * k, max(r.y * k, 8.)), 3. + k * .07);
-  return mix(cheia + (1. - sombra(P, 2., 20.)) * forca * (2.2 + 5. * perto(P)), clareza(P, r) * espelho, .04 + .66 * pow(1. + rd.y, 5.));
+  return mix(cheia + (1. - sombra(P, 2., 20.)) * forca * (2.2 + 5. * perto(P)), clareza(P, r) * espelho, .04 + .66 * pow(max(1. + rd.y, 0.), 5.));
 }
 
 void main() {

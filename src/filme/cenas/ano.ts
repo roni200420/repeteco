@@ -110,9 +110,11 @@ layout(location = 1) in vec3 normal;
 uniform sampler2D calendario;
 uniform mat4 projecao;
 uniform float semana, espelhada;
-out vec3 vPonto;
-out vec3 vNormal;
-out vec2 vMiolo;
+// centroid: na borda de uma torre perto da câmera, a placa calcularia o ponto fora do triângulo, a centenas de
+// unidades daqui, e a conta da luz estouraria.
+centroid out vec3 vPonto;
+centroid out vec3 vNormal;
+centroid out vec2 vMiolo;
 flat out vec4 vDia;
 flat out float vDistancia;
 void main() {
@@ -131,9 +133,9 @@ void main() {
 }`
 
 const TORRES = `
-in vec3 vPonto;
-in vec3 vNormal;
-in vec2 vMiolo;
+centroid in vec3 vPonto;
+centroid in vec3 vNormal;
+centroid in vec2 vMiolo;
 flat in vec4 vDia;
 flat in float vDistancia;
 uniform float espelhada;
@@ -142,7 +144,7 @@ out vec4 saida;
 void main() {
   vec3 N = normalize(vNormal), v = normalize(vPonto - vec3(olho.x, espelhada > .5 ? -olho.y : olho.y, olho.z)), R = reflect(v, N);
   vec3 ateSol = normalize(sol - vPonto);
-  float vidro = .045 + .955 * pow(1. - max(-dot(N, v), 0.), 5.);
+  float vidro = .045 + .955 * pow(1. - clamp(-dot(N, v), 0., 1.), 5.);
   float h = vPonto.y / TORRE, topo = vDia.a / TORRE, cima = max(N.y, 0.);
 
   // Antes de tocar: vidro escuro. A luz do sol atravessa e se junta perto da ponta.
@@ -225,7 +227,7 @@ flat in float vForca;
 out vec4 saida;
 void main() {
   float x = 1. - vQ.x * vQ.x;
-  saida = vec4(x * x * pow(1. - vQ.y, 1.3) * vForca * 1.15);
+  saida = vec4(x * x * pow(max(1. - vQ.y, 0.), 1.3) * vForca * 1.15);
 }`, `
 uniform sampler2D calendario;
 uniform mat4 projecao;

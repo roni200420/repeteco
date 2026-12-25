@@ -76,7 +76,7 @@ void main() {
   } else {
     float s = OLHOS / (px.y - horizonte);
     vec3 P = vec3(x * s, 0., PAREDE - PAREDE * s);
-    vec3 b = raios(P, 64.) / (1. + pow(P.z / 640., 2.6)) * (.98 + clarao * .7);
+    vec3 b = raios(P, 64.) / (1. + pow(max(P.z, 0.) / 640., 2.6)) * (.98 + clarao * .7);
     A = vec4(b, b.x + b.y + b.z) + luz(pRepouso, .07 + .10 * tudo * exp(-P.z / 300.));
     // Chão polido: um espelho macio do número.
     float F = .05 + .5 * pow(1. - clamp(OLHOS / length(vec3(x * s, OLHOS, PAREDE * s)), 0., 1.), 3.);

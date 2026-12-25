@@ -297,7 +297,7 @@ vec4 vidro(vec2 px) {
   // Cada quina, onde duas faces se encontram, é um fio de luz: ali as duas maiores das três medidas empatam.
   float topo = abs(p.z) - MEIA, corta = corte(c.x, topo), maior = max(max(c.x, topo), corta), menor = min(min(c.x, topo), corta);
   float fio = exp((c.x + topo + corta - maior - menor) / .012) * mix(.35, 1., smoothstep(-.03, 0., c.x));
-  float espelho = .04 + .96 * pow(1. - max(-dot(d, N), 0.), 5.);
+  float espelho = .04 + .96 * pow(1. - clamp(-dot(d, N), 0., 1.), 5.);
   vec3 cor = mix(revelar(A), reflexo(vidroGiro * reflect(d, N)), espelho);
   return vec4(cor + corDaLuz(pFogo) * aceso * (1.3 * fio + .18 * lado), 1.);
 }

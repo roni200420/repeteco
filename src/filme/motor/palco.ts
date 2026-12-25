@@ -97,6 +97,13 @@ void main() { saida = texelFetch(fonte, ivec2(gl_FragCoord.xy), 0); }`)
   return palco
 }
 
+/** Um ponto com valor infinito ou inválido vira escuro. Sem isto, o brilho o espalharia em um quadrado preto. */
+const VALIDO = `
+vec3 valido(vec3 c) {
+  uvec3 expoente = floatBitsToUint(c) & 0x7f800000u;
+  return any(equal(expoente, uvec3(0x7f800000u))) ? vec3(0.) : c;
+}`
+
 /** Da luz para a tela: o brilho que transborda, a curva que segura o branco e um pouco de grão. */
 function criarRevelador(gpu: Gpu) {
   let halos: Alvo[] = []
@@ -104,12 +111,13 @@ function criarRevelador(gpu: Gpu) {
 uniform sampler2D fonte;
 uniform float limiar;
 out vec4 saida;
+${VALIDO}
 void main() {
   vec2 px = 1. / vec2(textureSize(fonte, 0)), uv = gl_FragCoord.xy * 4. * px;
   vec3 soma = vec3(0.);
   float pesos = 0.;
   for (int y = -1; y <= 1; y += 2) for (int x = -1; x <= 1; x += 2) {
-    vec3 c = texture(fonte, uv + vec2(x, y) * px).rgb;
+    vec3 c = valido(texture(fonte, uv + vec2(x, y) * px).rgb);
     float l = max(c.r, max(c.g, c.b)), peso = 1. / (1. + l);
     soma += c * smoothstep(limiar, limiar + .6, l) * peso;
     pesos += peso;
@@ -135,6 +143,7 @@ uniform sampler2D fonte, haloPerto, haloLonge;
 uniform float brilho, exposicao, semente;
 uniform bool graoFixo;
 out vec4 saida;
+${VALIDO}
 uint embaralhar(uvec3 v) {
   v = v * 1664525u + 1013904223u;
   v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
@@ -152,7 +161,7 @@ float grao() {
   return mix(mix(celula(p), celula(p + uvec2(1, 0)), f.x), mix(celula(p + uvec2(0, 1)), celula(p + uvec2(1, 1)), f.x), f.y);
 }
 void main() {
-  vec3 c = texelFetch(fonte, ivec2(gl_FragCoord.xy), 0).rgb;
+  vec3 c = valido(texelFetch(fonte, ivec2(gl_FragCoord.xy), 0).rgb);
   c += (texture(haloPerto, uvDoAlvo()).rgb * .55 + texture(haloLonge, uvDoAlvo()).rgb * .8) * brilho * exposicao;
   c *= exposicao;
   // Perto do branco a curva freia sem trocar a cor. Só a luz mais forte estoura.
