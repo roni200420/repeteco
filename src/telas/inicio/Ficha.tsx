@@ -1,4 +1,4 @@
-import { AUTOR, EDICAO, ENDERECO, MARCA } from '@/dominio/marca'
+import { AUTOR, CODIGO, EDICAO, ENDERECO, MARCA } from '@/dominio/marca'
 import { SITE } from '@/servidor/site'
 
 const FICHA = {
@@ -12,6 +12,7 @@ const FICHA = {
       name: MARCA,
       description: `Retrospectiva de ${EDICAO} no GitHub em um filme de até 45 segundos, com a foto da pessoa e uma música feita com os dias de código dela.`,
       image: `${SITE}/opengraph-image.jpg`,
+      sameAs: CODIGO,
       applicationCategory: 'EntertainmentApplication',
       operatingSystem: 'Web',
       inLanguage: 'pt-BR',

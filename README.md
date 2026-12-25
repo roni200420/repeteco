@@ -70,7 +70,7 @@ Decisões que valem citar, cada uma com o arquivo onde ela está:
 
 ## Como publicar uma cópia
 
-Antes, troque o que é do autor. O domínio (`ENDERECO`) e o nome e o contato (`AUTOR`) ficam em `src/dominio/marca.ts`; o contato aparece na página de privacidade, para quem não quer que o filme do seu usuário abra. A amostra da página inicial, em `src/telas/inicio/`, e as imagens e o vídeo citados na [licença](#licença) são trocados à mão.
+Antes, troque o que é do autor. O domínio (`ENDERECO`), o nome e o contato (`AUTOR`) e o endereço do código (`CODIGO`) ficam em `src/dominio/marca.ts`; o contato aparece na página de privacidade, para quem não quer que o filme do seu usuário abra. A amostra da página inicial, em `src/telas/inicio/`, e as imagens e o vídeo citados na [licença](#licença) são trocados à mão.
 
 Com a CLI da Vercel instalada e a pasta ligada ao seu projeto (`vercel link`), rode uma vez, com o endereço do seu site:
 
