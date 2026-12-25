@@ -9,7 +9,7 @@ const SOBRE: [IdDeCena, string][] = [
   ['meses', 'Os meses em que você mais programou. A capa de cada um é o calendário dele, aceso.'],
   ['hit', 'O seu dia recorde.'],
   ['repeat', 'A maior sequência de dias sem parar.'],
-  ['genero', 'Sua foto dividida entre as linguagens dos seus repositórios públicos.'],
+  ['genero', 'Sua foto dividida entre as linguagens dos repositórios públicos em que você mexeu.'],
   ['artista', 'O tipo de artista que você foi.'],
   ['contracapa', 'O ano em uma tela só, pronta para postar.'],
 ]

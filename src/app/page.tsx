@@ -27,8 +27,8 @@ export default function Inicio() {
               <p className={estilos.entrar}>
                 {/* Com <Link> o Next buscaria a rota antes do clique, e cada visita abriria uma entrada no GitHub. */}
                 {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-                <a href="/api/entrar">Entrar com o GitHub</a> também serve. A gente só descobre o seu usuário, sem pedir
-                nenhuma permissão.
+                <a href="/api/entrar">Entrar com o GitHub</a> também serve. A gente só descobre o seu usuário, sem acesso
+                a nada privado.
               </p>
             )}
             <Suspense><AvisoDaEntrada /></Suspense>
@@ -55,8 +55,8 @@ export default function Inicio() {
             <h2>Código fechado também conta</h2>
             <p>
               O GitHub soma as contribuições privadas quando você permite: no seu perfil, abra Contribution settings e
-              marque Private contributions. Dos repositórios privados, o Repeteco recebe só a quantidade de contribuições
-              por dia, nunca o código nem o nome. Por isso, as linguagens do filme saem só dos repositórios públicos.
+              marque Private contributions. Dos repositórios privados, o Repeteco recebe só a quantidade de contribuições,
+              nunca o código nem o nome. Por isso, as linguagens do filme saem só dos repositórios públicos.
             </p>
           </section>
           <section>

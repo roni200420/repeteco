@@ -55,7 +55,7 @@ const REGRAS: readonly Regra[] = [
     nome: 'Feat. garantido',
     serve: (ano) => parcerias(ano).juntos >= 40 && parcerias(ano).fatia >= 0.25,
     frase: (ano) =>
-      `Foram ${formatarNumero(parcerias(ano).juntos)} pull requests e revisões. Seu som é feito em parceria.`,
+      `${formatarNumero(parcerias(ano).juntos)} pull requests e revisões em público. Seu som é feito em parceria.`,
   },
   {
     id: 'metronomo',

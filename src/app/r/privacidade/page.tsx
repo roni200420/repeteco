@@ -37,8 +37,8 @@ export default function Privacidade() {
           <>
             <h2>Entrar com o GitHub</h2>
             <p>
-              A entrada serve só para descobrir o seu usuário e não pede nenhuma permissão. O acesso é devolvido ao GitHub no
-              mesmo instante, e nenhum cookie fica no seu navegador depois.
+              A entrada serve só para descobrir o seu usuário e não dá acesso a nada privado. O acesso é devolvido ao GitHub
+              no mesmo instante, e nenhum cookie fica no seu navegador depois.
             </p>
           </>
         )}
