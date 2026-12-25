@@ -4,7 +4,7 @@
   "private": true,
   "description": "O seu ano no GitHub em um filme de até 45 segundos, com a sua foto na capa, as cores dela em cada cena e uma música feita com os seus dias de código.",
   "license": "MIT",
-  "homepage": "https://repeteco2026.vercel.app",
+  "homepage": "https://repetecogit.com",
   "repository": "github:roni200420/repeteco",
   "engines": {
     "node": "24.x"

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/roni200420/repeteco/actions/workflows/ci.yml/badge.svg)](https://github.com/roni200420/repeteco/actions/workflows/ci.yml)
 
-O seu ano no GitHub em um filme de até 45 segundos, com a sua foto na capa, as cores dela em cada cena e uma música feita com os seus dias de código. Abra **[repeteco2026.vercel.app](https://repeteco2026.vercel.app)**, digite o usuário e aperte o play. Depois dá para baixar o filme em MP4 vertical e qualquer cena como imagem para story ou feed.
+O seu ano no GitHub em um filme de até 45 segundos, com a sua foto na capa, as cores dela em cada cena e uma música feita com os seus dias de código. Abra **[repetecogit.com](https://repetecogit.com)**, digite o usuário e aperte o play. Depois dá para baixar o filme em MP4 vertical e qualquer cena como imagem para story ou feed.
 
 ![As nove cenas do filme](docs/cenas.jpg)
 
@@ -47,6 +47,8 @@ O script abre o GitHub para você criar um GitHub App **sem nenhuma permissão**
 | `GITHUB_APP_CLIENT_SECRET` | segredo usado na entrada com o GitHub |
 | `GITHUB_APP_PRIVATE_KEY_B64` | chave que assina os pedidos do servidor, em base64 |
 | `GITHUB_APP_INSTALLATION_ID` | instalação usada para ler os dados públicos |
+
+Para trocar de domínio, cadastre `https://<domínio>/api/entrar/volta` no GitHub App, mude `ENDERECO` em `src/dominio/marca.ts` e publique de novo.
 
 ## Como está organizado
 

@@ -37,7 +37,7 @@ function lerOpcoes() {
     const { values } = parseArgs({
       options: {
         conta: { type: 'string', default: '' },
-        site: { type: 'string', default: 'https://repeteco2026.vercel.app' },
+        site: { type: 'string', default: 'https://repetecogit.com' },
         trocar: { type: 'boolean' },
       },
     })

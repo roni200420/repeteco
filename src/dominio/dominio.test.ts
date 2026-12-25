@@ -171,7 +171,7 @@ describe('legenda do post', () => {
   it('conta o ano na voz de quem publica e termina no endereço', () => {
     const [numeros, , convite] = legenda({ 10: 900, 11: 80, 12: 20, 60: 234 })
     expect(numeros).toBe('Meu 2026 no GitHub virou filme: 1.234 contribuições em 4 dias, 3 deles seguidos. Estilo do ano: Solo de bateria.')
-    expect(convite).toBe('A música saiu dos meus dias de código. Faça o seu: https://repeteco2026.vercel.app')
+    expect(convite).toBe('A música saiu dos meus dias de código. Faça o seu: https://repetecogit.com')
   })
 
   it('só fala de dias seguidos quando eles existem', () => {
