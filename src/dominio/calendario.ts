@@ -23,6 +23,14 @@ export function indiceDaData(ano: number, data: string): number {
   return Math.round((emUtc(data) - Date.UTC(ano, 0, 1)) / MS_POR_DIA)
 }
 
+/**
+ * Quando um dia acabou para todo mundo: às 8h UTC do seguinte, meia-noite na Califórnia. O calendário do GitHub anda em
+ * UTC, e às 21h de Brasília ele já traz o dia seguinte.
+ */
+export function fimDoDia(ano: number, indice: number): number {
+  return Date.UTC(ano, 0, indice + 2, 8)
+}
+
 export function diaDaSemana(data: string): number {
   return new Date(emUtc(data)).getUTCDay()
 }

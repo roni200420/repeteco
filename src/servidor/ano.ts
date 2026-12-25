@@ -2,8 +2,9 @@ import 'server-only'
 import { cacheLife, cacheTag } from 'next/cache'
 import { FalhaDoGitHub, type MotivoDaFalha } from '@/dominio/falha'
 import { EDICAO } from '@/dominio/marca'
+import { comOPerfil } from '@/dominio/publico'
 import type { AnoDeCodigo } from '@/dominio/tipos'
-import { buscarAnoPublico } from '@/github/publico'
+import { buscarAnoPublico, buscarCalendario } from '@/github/publico'
 import { appConfigurado, credencialDoApp } from './app'
 import { buscarAno } from './github'
 
@@ -37,7 +38,7 @@ async function guardado(login: string): Promise<AnoLido> {
   try {
     // Sem o GitHub App, o servidor lê o mesmo que qualquer visitante. Funciona, mas com pouca cota.
     const ano = appConfigurado()
-      ? await buscarAno({ login, ano: EDICAO, credencial: await credencialDoApp() })
+      ? await buscarPeloApp(login)
       : await buscarAnoPublico(login, EDICAO, AbortSignal.timeout(ESPERA), { tudoOuNada: true })
     cacheLife(QUINZE_MINUTOS)
     return { ano }
@@ -51,4 +52,18 @@ async function guardado(login: string): Promise<AnoLido> {
     else cacheLife('minutes')
     return { motivo }
   }
+}
+
+/**
+ * As contas da API e as do perfil, pedidas ao mesmo tempo. Sem as do perfil o filme abre igual, com um total um pouco
+ * menor. Por isso elas têm um prazo curto, e uma segunda chance: esse total ficaria guardado por meia hora.
+ */
+async function buscarPeloApp(login: string): Promise<AnoDeCodigo> {
+  const prazo = AbortSignal.timeout(3_000), pedir = () => buscarCalendario(login, prazo)
+  const perfil = pedir().catch(pedir).catch((falha: Error) => falha)
+  const ano = await buscarAno({ login, ano: EDICAO, credencial: await credencialDoApp() })
+  const calendario = await perfil
+  if (!(calendario instanceof Error)) return comOPerfil(ano, calendario)
+  console.warn('O calendário do perfil não veio:', calendario)
+  return ano
 }

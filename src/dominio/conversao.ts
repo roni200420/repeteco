@@ -1,4 +1,4 @@
-import { dataDoIndice, indiceDaData } from './calendario'
+import { dataDoIndice, fimDoDia, indiceDaData } from './calendario'
 import { COR_PADRAO, emFatias } from './linguagens'
 import { limparNome } from './nome'
 import type { AnoDeCodigo, Linguagem } from './tipos'
@@ -78,9 +78,7 @@ function contagemPorDia(
 /** Preenche as falhas com zero e tira do fim os dias vazios que ainda não acabaram: eles não contam como falta. */
 export function completarDias(dias: number[], ano: number): number[] {
   const completos = Array.from(dias, (n) => n ?? 0)
-  // O calendário anda em UTC, e às 21h de Brasília ele já traz o dia seguinte. Um dia só fecha às 8h UTC do próximo,
-  // quando acabou também na Califórnia.
-  const aberto = (dia: number) => Date.now() < Date.UTC(ano, 0, dia + 2, 8)
+  const aberto = (dia: number) => Date.now() < fimDoDia(ano, dia)
   while (completos.length > 1 && completos[completos.length - 1] === 0 && aberto(completos.length - 1)) completos.pop()
   return completos
 }

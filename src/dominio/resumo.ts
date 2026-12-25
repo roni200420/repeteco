@@ -1,7 +1,7 @@
 import { dataDoIndice, diaDaSemana, indiceDaData, mesDaData } from './calendario'
 import type { AnoDeCodigo, DiaDestaque, Pausa, Resumo, Sequencia } from './tipos'
 
-const soma = (valores: number[]) => valores.reduce((a, b) => a + b, 0)
+export const soma = (valores: number[]) => valores.reduce((a, b) => a + b, 0)
 
 /** Toda estatística do ano sai daqui, só a partir das contagens por dia. */
 export function resumir(ano: AnoDeCodigo): Resumo {

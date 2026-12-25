@@ -6,7 +6,10 @@ const LINGUAGENS = `languages(first: 8, orderBy: {field: SIZE, direction: DESC})
   totalSize edges { size node { name color } }
 }`
 
-/** Nenhum campo traz código, mensagem de commit ou nome de repositório privado. */
+/**
+ * Nenhum campo traz código, mensagem de commit ou nome de repositório privado. Os 25 repositórios com mais commits bastam
+ * para as linguagens do ano: pedir 100 quase não mudava o resultado e demorava metade a mais.
+ */
 const CONSULTA = `query ($login: String!, $de: DateTime!, $ate: DateTime!) {
   dono: repositoryOwner(login: $login) { __typename }
   user(login: $login) {
@@ -15,12 +18,12 @@ const CONSULTA = `query ($login: String!, $de: DateTime!, $ate: DateTime!) {
       totalCommitContributions totalIssueContributions totalPullRequestContributions
       totalPullRequestReviewContributions totalRepositoriesWithContributedCommits restrictedContributionsCount
       contributionCalendar { weeks { contributionDays { date contributionCount } } }
-      commitContributionsByRepository(maxRepositories: 100) {
+      commitContributionsByRepository(maxRepositories: 25) {
         contributions { totalCount }
         repository { nameWithOwner ${LINGUAGENS} }
       }
     }
-    repositories(first: 50, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
+    repositories(first: 20, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: {field: PUSHED_AT, direction: DESC}) {
       nodes { nameWithOwner pushedAt ${LINGUAGENS} }
     }
   }

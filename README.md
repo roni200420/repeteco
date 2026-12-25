@@ -71,7 +71,8 @@ Decisões que valem citar:
 - **O relógio é o do som.** Com música, cada quadro é escolhido pela posição do áudio, e a imagem cai em cima da batida mesmo quando o aparelho engasga.
 - **A resolução se adapta.** O filme mede o aparelho antes de começar e reduz a tela se precisar. O vídeo sai sempre em Full HD.
 - **GitHub App sem permissões no lugar de um token pessoal.** Se a credencial vazar, ela só lê o que já é público. A entrada serve para descobrir o usuário, e o acesso é devolvido na hora.
-- **Página estática, dados no navegador.** O HTML vem pronto da CDN e os números chegam depois, com cache de quinze minutos.
+- **O total é o do perfil.** A API do GitHub deixa de fora algumas contribuições, até 5% do ano nos perfis testados. O servidor acerta cada dia pelo calendário público, que é o que a pessoa vê, e usa a API para o que ele ainda não contou.
+- **Página estática, dados no navegador.** O HTML vem pronto da CDN e já pede os números, antes de o resto do código chegar. A resposta fica até meia hora em cache.
 
 ## Stack
 
