@@ -1,26 +1,37 @@
+import type { Metadata } from 'next'
 import { Suspense } from 'react'
-import { EDICAO } from '@/dominio/marca'
+import { EDICAO, MARCA } from '@/dominio/marca'
 import { appConfigurado } from '@/servidor/app'
 import { Marca } from '@/telas/Marca'
 import { Rodape } from '@/telas/Rodape'
 import { AvisoDaEntrada } from '@/telas/inicio/AvisoDaEntrada'
 import { Faixas } from '@/telas/inicio/Faixas'
+import { Ficha } from '@/telas/inicio/Ficha'
 import { Formulario } from '@/telas/inicio/Formulario'
 import { Partitura } from '@/telas/inicio/Partitura'
+import { Perguntas } from '@/telas/inicio/Perguntas'
 import { Vitrine } from '@/telas/inicio/Vitrine'
 import estilos from '@/telas/inicio/inicio.module.css'
+
+/** Nas buscas aparecem as palavras que as pessoas digitam. Na prévia do link continua a frase da marca, que vem do layout. */
+export const metadata: Metadata = {
+  title: { absolute: `Retrospectiva GitHub ${EDICAO}: Wrapped em vídeo | ${MARCA}` },
+  description: `Digite o seu usuário e veja a sua retrospectiva de ${EDICAO} no GitHub em vídeo, com a sua foto e a música dos seus dias de código. De graça e sem cadastro.`,
+  alternates: { canonical: '/' },
+}
 
 export default function Inicio() {
   return (
     <div className={estilos.pagina}>
+      <Ficha />
       <header className={estilos.cabecalho}><Marca /></header>
       <main>
         <section className={estilos.heroi}>
           <div>
             <h1 aria-label={`Aperta o play no seu ${EDICAO}.`}>Ape<span>r</span>ta o play no seu {EDICAO}.</h1>
             <p className={estilos.resumo}>
-              Suas contribuições no GitHub viram um filme de até 45 segundos, com a sua foto na capa, as cores dela em
-              cada cena e uma música feita com os seus dias de código.
+              A retrospectiva do seu GitHub em um filme de até 45 segundos, com a sua foto na capa, as cores dela em cada
+              cena e uma música feita com os seus dias de código.
             </p>
             <Formulario />
             {appConfigurado() && (
@@ -52,7 +63,7 @@ export default function Inicio() {
 
         <div className={estilos.dupla}>
           <section>
-            <h2>Código fechado também conta</h2>
+            <h2>Repositório privado também conta</h2>
             <p>
               O GitHub soma as contribuições privadas quando você permite: no seu perfil, abra Contribution settings e
               marque Private contributions. Dos repositórios privados, o Repeteco recebe só a quantidade de contribuições,
@@ -67,6 +78,8 @@ export default function Inicio() {
             </p>
           </section>
         </div>
+
+        <Perguntas />
       </main>
       <Rodape />
     </div>

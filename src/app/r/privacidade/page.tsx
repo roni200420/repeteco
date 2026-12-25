@@ -1,12 +1,16 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { AUTOR } from '@/dominio/marca'
+import { AUTOR, MARCA } from '@/dominio/marca'
 import { appConfigurado } from '@/servidor/app'
 import { Marca } from '@/telas/Marca'
 import { Rodape } from '@/telas/Rodape'
 import estilos from './privacidade.module.css'
 
-export const metadata: Metadata = { title: 'Privacidade', alternates: { canonical: '/r/privacidade' } }
+export const metadata: Metadata = {
+  title: 'Privacidade',
+  description: `O que o ${MARCA} lê do seu perfil público no GitHub, por quanto tempo guarda e o que é feito só no seu aparelho.`,
+  alternates: { canonical: '/r/privacidade' },
+}
 
 export default function Privacidade() {
   return (
@@ -52,8 +56,8 @@ export default function Privacidade() {
 
         <h2>Não quero aparecer</h2>
         <p>
-          O filme só mostra dados públicos e as páginas não entram em buscas. Mesmo assim, se quiser que o seu usuário deixe
-          de funcionar aqui, fale com <a href={AUTOR.perfil}>{AUTOR.nome}</a> pelo contato que está no perfil.
+          O filme só mostra dados públicos, e as páginas dos filmes pedem para não entrar em buscas. Mesmo assim, se quiser que o seu
+          usuário deixe de funcionar aqui, fale com <a href={AUTOR.perfil}>{AUTOR.nome}</a> pelo contato que está no perfil.
         </p>
       </main>
       <Rodape />

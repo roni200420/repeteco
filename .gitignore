@@ -14,6 +14,9 @@ next-env.d.ts
 .vercel
 *.pem
 
+# chave do IndexNow, que avisa o Bing quando o site muda: só o dono e os buscadores devem saber
+/public/*.txt
+
 # sistema e registros
 .DS_Store
 *.log

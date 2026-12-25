@@ -25,5 +25,8 @@ async function previa(login: string): Promise<string> {
 export async function GET(_pedido: Request, { params }: RouteContext<'/[login]/og.jpg'>) {
   const login = (await params).login.toLowerCase()
   if (!loginValido(login)) return new Response(null, { status: 404 })
-  return new Response(Buffer.from(await previa(login), 'base64'), { headers: { 'content-type': 'image/jpeg' } })
+  // A prévia tem a foto e o nome da pessoa: as redes podem mostrar, os buscadores não devem guardar.
+  return new Response(Buffer.from(await previa(login), 'base64'), {
+    headers: { 'content-type': 'image/jpeg', 'x-robots-tag': 'noindex' },
+  })
 }

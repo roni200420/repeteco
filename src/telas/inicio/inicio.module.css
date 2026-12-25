@@ -186,7 +186,8 @@
 
 .faixas h2,
 .musica h2,
-.dupla h2 {
+.dupla h2,
+.perguntas h2 {
   font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.875rem);
 }
 
@@ -244,7 +245,8 @@
 }
 
 .musica p,
-.dupla p {
+.dupla p,
+.perguntas p {
   max-width: 36rem;
   margin-top: 1.1rem;
   color: var(--suave);
@@ -280,6 +282,25 @@
   display: grid;
   gap: 56px clamp(40px, 7vw, 120px);
   padding: clamp(72px, 9vw, 128px) var(--margem) clamp(64px, 8vw, 112px);
+}
+
+.perguntas {
+  display: grid;
+  gap: 2.25rem clamp(40px, 7vw, 120px);
+  padding: 0 var(--margem) clamp(72px, 9vw, 128px);
+}
+
+.perguntas h3 {
+  font-size: 1.1875rem;
+  letter-spacing: -0.012em;
+}
+
+.perguntas h3 + p {
+  margin-top: 0.6rem;
+}
+
+.perguntas p + h3 {
+  margin-top: 2.25rem;
 }
 
 @media (min-width: 560px) {
@@ -321,7 +342,8 @@
     translate: -50% 0;
   }
 
-  .dupla {
+  .dupla,
+  .perguntas {
     grid-template-columns: 1fr 1fr;
   }
 }
