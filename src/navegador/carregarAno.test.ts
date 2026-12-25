@@ -34,6 +34,28 @@ describe('carregarAno', () => {
     expect(pedidos).toEqual(['/api/ano/maria'])
   })
 
+  const adiantar = (login: string, status = 200) => {
+    const resposta = json({ versao: 1, login, nome: 'Adiantada' }, status)
+    globalThis.anoAdiantado = Promise.resolve(Object.defineProperty(resposta, 'url', { value: `https://site/api/ano/${login}` }))
+  }
+
+  it('aproveita, uma vez só, o pedido que a página já fez', async () => {
+    const pedidos = responder({ '/api/ano/': () => json({ versao: 1, login: 'maria', nome: 'Da rede' }) })
+    adiantar('maria')
+    const [primeira, segunda] = await Promise.all([carregarAno('Maria', 2026), carregarAno('Maria', 2026)])
+    expect([primeira.nome, segunda.nome]).toEqual(['Adiantada', 'Da rede'])
+    expect(pedidos).toHaveLength(1)
+  })
+
+  it('pede de novo se o pedido da página era de outra pessoa ou caiu', async () => {
+    const pedidos = responder({ '/api/ano/': () => json({ versao: 1, login: 'maria', nome: 'Da rede' }) })
+    adiantar('ana-maria')
+    expect((await carregarAno('maria', 2026)).nome).toBe('Da rede')
+    globalThis.anoAdiantado = Promise.resolve()
+    expect((await carregarAno('maria', 2026)).nome).toBe('Da rede')
+    expect(pedidos).toHaveLength(2)
+  })
+
   it.each(['credencial', 'limite', 'indisponivel'])('vai direto ao GitHub se o servidor disser "%s"', async (motivo) => {
     responder({ ...github, '/api/ano/': () => json({ motivo }, 503) })
     expect(await carregarAno('maria', 2026)).toMatchObject({ nome: 'Maria', incluiPrivadas: false })
@@ -56,7 +78,7 @@ describe('carregarAno', () => {
     expect(pedidos).toHaveLength(0)
   })
 
-  it('reconhece organização, ano vazio, cota estourada e formato novo', async () => {
+  it('reconhece organização, ano vazio, cota estourada, formato novo e resposta cortada', async () => {
     const tentar = (rotas: Record<string, () => Response>) => {
       responder({ ...semCredencial, ...github, ...rotas })
       return expect(carregarAno('maria', 2026)).rejects
@@ -66,6 +88,7 @@ describe('carregarAno', () => {
     await tentar({ '.contribs': () => json(calendario(0)) }).toMatchObject({ motivo: 'vazio' })
     await tentar({ 'api.github.com/users/maria': () => json({}, 403) }).toMatchObject({ motivo: 'limite' })
     await tentar({ '.contribs': () => json({ schema: 'v3' }) }).toMatchObject({ motivo: 'indisponivel' })
+    await tentar({ '.contribs': () => new Response('{"schema":"v2","wee') }).toMatchObject({ motivo: 'indisponivel' })
   })
 
   it('prefere um erro a um ano sem os primeiros dias de janeiro', async () => {

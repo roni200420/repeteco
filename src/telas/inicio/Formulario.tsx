@@ -5,6 +5,11 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 're
 import { lerLogin, loginValido } from '@/dominio/login'
 import estilos from './inicio.module.css'
 
+/** O ano é pedido junto com a página do filme, e não só depois que o código dela chega. */
+function adiantar(login: string) {
+  globalThis.anoAdiantado = fetch(`/api/ano/${login}`).catch(() => {})
+}
+
 export function Formulario() {
   const router = useRouter(), campo = useRef<HTMLInputElement>(null)
   const aviso = useRef<HTMLParagraphElement>(null)
@@ -16,7 +21,9 @@ export function Formulario() {
   // Em uma conexão lenta dá para enviar antes de o JavaScript chegar, e aí o usuário vem no endereço.
   useEffect(() => {
     const login = lerLogin(new URLSearchParams(location.search).get('usuario') ?? '')
-    if (loginValido(login)) router.replace(`/${login}`)
+    if (!loginValido(login)) return
+    adiantar(login)
+    router.replace(`/${login}`)
   }, [router])
 
   // Em um celular pequeno o aviso nasce abaixo do fim da tela.
@@ -36,6 +43,7 @@ export function Formulario() {
     }
     setErro('')
     setAbrindo(true)
+    adiantar(login)
     router.push(`/${login}`)
   }
 

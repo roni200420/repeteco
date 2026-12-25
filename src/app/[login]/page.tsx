@@ -32,5 +32,11 @@ export default async function PaginaDoFilme({ params }: PageProps<'/[login]'>) {
   const { login } = await params, minusculo = login.toLowerCase()
   if (!loginValido(login) || DE_ROBO.test(minusculo)) notFound()
   if (login !== minusculo) permanentRedirect(`/${minusculo}`)
-  return <Sala login={login} />
+  return (
+    <>
+      {/* O ano é pedido assim que o HTML chega, e não só depois do código. Com <link rel="preload"> o Safari pediria duas vezes. */}
+      <script dangerouslySetInnerHTML={{ __html: `anoAdiantado=fetch('/api/ano/${login}').catch(()=>{})` }} />
+      <Sala login={login} />
+    </>
+  )
 }

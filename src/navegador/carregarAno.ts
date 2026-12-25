@@ -3,6 +3,11 @@ import { loginValido } from '@/dominio/login'
 import type { AnoDeCodigo } from '@/dominio/tipos'
 import { buscarAnoPublico, pedir } from '@/github/publico'
 
+declare global {
+  /** O pedido que saiu antes deste código chegar: do HTML da página do filme ou do formulário da página inicial. */
+  var anoAdiantado: Promise<Response | void> | undefined
+}
+
 /** Quando a culpa não é do usuário digitado, vale tentar pelo próprio navegador. */
 const CONTORNAVEIS: readonly MotivoDaFalha[] = ['credencial', 'limite', 'indisponivel']
 
@@ -21,7 +26,11 @@ export async function carregarAno(login: string, ano: number, sinal?: AbortSigna
 }
 
 async function peloServidor(login: string, sinal?: AbortSignal): Promise<AnoDeCodigo> {
-  const resposta = await pedir(`/api/ano/${encodeURIComponent(login.toLowerCase())}`, { signal: sinal })
+  const endereco = `/api/ano/${encodeURIComponent(login.toLowerCase())}`, adiantado = globalThis.anoAdiantado
+  // Uma resposta só pode ser lida uma vez, e só serve para a pessoa certa.
+  globalThis.anoAdiantado = undefined
+  const adiantada = await adiantado
+  const resposta = adiantada?.url.endsWith(endereco) ? adiantada : await pedir(endereco, { signal: sinal })
   const corpo = await resposta.json().catch(() => null)
   if (resposta.ok && corpo?.versao === 1) return corpo as AnoDeCodigo
   throw new FalhaDoGitHub(corpo?.motivo ?? 'indisponivel')
